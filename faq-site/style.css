@@ -1,0 +1,262 @@
+:root {
+  --accent: #0f62fe;
+  --accent-dark: #0043ce;
+  --on-accent: #ffffff;
+  --text: #161616;
+  --text-sub: #525252;
+  --bg: #f4f4f4;
+  --surface: #ffffff;
+  --border: #c6c6c6;
+  --hover-bg: #edf5ff;
+  --code-bg: #f4f4f4;
+  --header-bg: linear-gradient(90deg, #0f62fe, #a56eff);
+  --header-text: #ffffff;
+  --logo-bg: #ffffff;
+  --toggle-bg: #ffffff;
+  --toggle-text: #0043ce;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #78a9ff;
+  --accent-dark: #a6c8ff;
+  --on-accent: #161616;
+  --text: #f4f4f4;
+  --text-sub: #c6c6c6;
+  --bg: #161616;
+  --surface: #262626;
+  --border: #525252;
+  --hover-bg: #353535;
+  --code-bg: #393939;
+  --header-bg: linear-gradient(90deg, #0043ce, #6929c4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-header {
+  background: var(--header-bg);
+  color: var(--header-text);
+  padding: 32px 0 24px;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-link {
+  flex-shrink: 0;
+  display: block;
+  padding: 6px;
+  background: var(--logo-bg);
+  border-radius: 50%;
+}
+
+.logo {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+
+.header-text {
+  flex: 0 1 380px;
+  min-width: 0;
+}
+
+.site-header h1 {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+}
+
+.lead {
+  margin: 0;
+}
+
+.theme-toggle {
+  margin-left: auto;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--toggle-text);
+  background: var(--toggle-bg);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.site-header :focus-visible {
+  outline-color: var(--header-text);
+}
+
+main.container {
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+
+.controls {
+  margin-bottom: 8px;
+}
+
+.search-label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.category-button {
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.category-button:hover {
+  background: var(--hover-bg);
+}
+
+.category-button[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.result-count {
+  margin: 16px 0 8px;
+  color: var(--text-sub);
+  font-size: 0.9rem;
+}
+
+.category-heading {
+  margin: 24px 0 8px;
+  padding-bottom: 4px;
+  font-size: 1.25rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.faq-item {
+  margin-bottom: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.faq-question::after {
+  content: "+";
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.faq-question[aria-expanded="true"]::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding: 0 16px 12px;
+}
+
+.faq-answer[hidden] {
+  display: none;
+}
+
+.faq-answer p {
+  margin: 0 0 8px;
+}
+
+.faq-answer ul {
+  margin: 0 0 8px;
+  padding-left: 1.5em;
+}
+
+.faq-answer code {
+  padding: 1px 4px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: var(--code-bg);
+  border-radius: 3px;
+}
+
+.empty-message {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--text-sub);
+}
+
+.site-footer {
+  padding: 16px 0;
+  color: var(--text-sub);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .site-header h1 {
+    font-size: 1.4rem;
+  }
+}
